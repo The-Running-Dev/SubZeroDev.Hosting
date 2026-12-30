@@ -2,6 +2,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { defineTheme, renderMasthead } from "subzerodev-platform-ui-masthead";
 import { darkTheme, ecosystem, ecosystemLabel } from "subzerodev-platform-ui-masthead/presets/subzerodev";
+import { diagram } from "./diagram.mjs";
 import { tools } from "./tools.mjs";
 
 const address = "https://hosting.subzerodev.com/";
@@ -76,11 +77,7 @@ const section = (tool) => `<section class="tool stack" id="${tool.id}"><h2>${too
 const content = `<h1>Running It Ourselves</h1>
 <p>Five tools SubZeroDev hosts on its own server. Uptime Kuma, Gitea, Portainer and Chatwoot are other people's products, and this page describes how they are run here. The notes system is our own workflow.</p>
 <nav class="section-tabs" aria-label="Tools">${tools.map((tool) => `<a href="#${tool.id}">${tool.tab}</a>`).join("")}</nav>
-<figure class="map" aria-label="Every tool runs on one server, reached through a Cloudflare tunnel">
-<div class="box">You</div><div class="down" aria-hidden="true">↓</div>
-<div class="box">Cloudflare: tunnel, and a sign-in for private screens</div><div class="down" aria-hidden="true">↓</div>
-<div class="server"><strong>One server, each tool in its own containers</strong>${tools.map((tool) => `<div class="box">${tool.name}</div>`).join("")}</div>
-</figure>
+${diagram()}
 ${tools.map(section).join("\n")}`;
 
 const out = new URL("dist/", import.meta.url);
